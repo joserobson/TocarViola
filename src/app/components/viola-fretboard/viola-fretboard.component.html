@@ -1,0 +1,77 @@
+<div class="fretboard-container">
+  <svg [attr.viewBox]="'0 0 ' + width + ' ' + height" preserveAspectRatio="xMidYMid meet">
+    <!-- Fretboard Background -->
+
+    <!-- Strings (Horizontal) -->
+    <!-- Using pairs logic? The prompt says "5 linhas horizontais (pares de cordas)".
+         Visually usually just 5 lines are shown, but maybe thicker or double lines?
+         Let's stick to 5 distinct lines for now. -->
+    <line *ngFor="let y of stringYPositions()"
+          [attr.x1]="getNutX()"
+          [attr.y1]="y"
+          [attr.x2]="width - padding"
+          [attr.y2]="y"
+          stroke="currentColor"
+          stroke-width="2"
+          class="string-line" />
+
+    <!-- Frets (Vertical) -->
+    <line *ngFor="let x of fretXPositions(); let i = index"
+          [attr.x1]="x"
+          [attr.y1]="stringYPositions()[0]"
+          [attr.x2]="x"
+          [attr.y2]="stringYPositions()[numStrings - 1]"
+          [attr.stroke]="i === 0 ? 'currentColor' : 'gray'"
+          [attr.stroke-width]="i === 0 ? 4 : 2"
+          class="fret-line" />
+          <!-- i === 0 is the Nut -->
+
+    <!-- Finger Dots (Filled Circles) -->
+    <g *ngFor="let dot of getDots()">
+      <circle [attr.cx]="dot.cx"
+              [attr.cy]="dot.cy"
+              r="8"
+              fill="var(--ion-color-primary, #3880ff)" />
+      <text *ngIf="dot.finger"
+            [attr.x]="dot.cx"
+            [attr.y]="dot.cy"
+            dy="0.35em"
+            text-anchor="middle"
+            fill="white"
+            font-size="10px"
+            font-weight="bold">
+        {{ dot.finger }}
+      </text>
+    </g>
+
+    <!-- Open Strings (Empty Circles at Nut) -->
+    <circle *ngFor="let open of getOpenCircles()"
+            [attr.cx]="open.cx"
+            [attr.cy]="open.cy"
+            r="6"
+            fill="white"
+            stroke="currentColor"
+            stroke-width="2" />
+
+    <!-- Muted Strings (X at Nut) -->
+    <g *ngFor="let muted of getMutedXs()">
+      <text [attr.x]="muted.x"
+            [attr.y]="muted.y"
+            dy="0.35em"
+            text-anchor="middle"
+            fill="red"
+            font-size="14px"
+            font-weight="bold">X</text>
+    </g>
+
+    <!-- Chord Name (Optional Label) -->
+    <text *ngIf="chord()"
+          [attr.x]="width / 2"
+          [attr.y]="height - 5"
+          text-anchor="middle"
+          class="chord-name">
+      {{ chord()?.name }}
+    </text>
+
+  </svg>
+</div>

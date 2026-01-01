@@ -1,0 +1,58 @@
+.song-layout {
+  display: grid;
+  grid-template-columns: 1fr; /* Mobile default: single column */
+  gap: 20px;
+  height: 100%;
+}
+
+.lyrics-content {
+  font-size: 1.2rem;
+  line-height: 2;
+  white-space: pre-wrap; /* Handle newlines */
+
+  .chord-chip {
+    --padding-start: 4px;
+    --padding-end: 4px;
+    --padding-top: 0;
+    --padding-bottom: 0;
+    height: 1.5em;
+    font-weight: bold;
+    color: var(--ion-color-primary);
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 1.1em;
+  }
+}
+
+.fretboard-column {
+  display: none; /* Hidden on mobile */
+}
+
+/* Desktop / Tablet Styles */
+@media (min-width: 768px) {
+  .song-layout {
+    grid-template-columns: 7fr 3fr; /* 70% 30% */
+  }
+
+  .fretboard-column {
+    display: block;
+    position: relative;
+  }
+
+  .fretboard-sticky {
+    position: sticky;
+    top: 20px;
+    text-align: center;
+    border: 1px solid var(--ion-color-light-shade);
+    border-radius: 8px;
+    padding: 16px;
+    background: var(--ion-card-background);
+  }
+}
+
+.modal-fretboard-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}

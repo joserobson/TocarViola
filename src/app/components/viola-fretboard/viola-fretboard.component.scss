@@ -1,0 +1,34 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.fretboard-container {
+  width: 100%;
+  max-width: 400px; /* Limit max size */
+  margin: 0 auto;
+}
+
+svg {
+  width: 100%;
+  height: auto;
+
+  .string-line {
+    opacity: 0.8;
+  }
+
+  .fret-line {
+    opacity: 0.8;
+  }
+
+  .chord-name {
+    font-family: sans-serif;
+    font-weight: bold;
+    fill: currentColor;
+  }
+
+  text {
+    pointer-events: none;
+    user-select: none;
+  }
+}

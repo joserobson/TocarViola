@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ song().title }}</ion-title>
+    <ion-buttons slot="end">
+      <!-- Toggle Mode -->
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="song-layout">
+
+    <!-- Column 1: Lyrics -->
+    <div class="lyrics-column" (click)="handleLyricsClick($event)">
+      <h2>{{ song().artist }}</h2>
+      <div class="lyrics-content" [innerHTML]="formattedLyrics()"></div>
+    </div>
+
+    <!-- Column 2: Fretboard (Desktop Only) -->
+    <div class="fretboard-column">
+      <div class="fretboard-sticky">
+        <h3 *ngIf="currentChord()">{{ currentChord()?.name }}</h3>
+        <app-viola-fretboard
+          *ngIf="currentChord()"
+          [chord]="currentChord()">
+        </app-viola-fretboard>
+        <div *ngIf="!currentChord()" class="placeholder">
+          <p>Clique em um acorde para visualizar</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Modal -->
+  <ion-modal [isOpen]="isModalOpen()" (didDismiss)="closeModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>{{ currentChord()?.name }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeModal()">Fechar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <div class="modal-fretboard-container">
+          <app-viola-fretboard
+            *ngIf="currentChord()"
+            [chord]="currentChord()">
+          </app-viola-fretboard>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>
